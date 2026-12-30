@@ -1,0 +1,351 @@
+CLEARPROP – Complete End-to-End Website Walkthrough
+
+PHASE 1: OPENING THE WEBSITE
+
+Step 1: Open the deployed application
+
+Open the publicly accessible CLEARPROP URL.
+
+The user should see the CLEARPROP application homepage, branding, navigation sidebar and Overview dashboard.
+
+Step 2: Verify the database connection
+
+Check the database connection indicator in the sidebar.
+
+Expected status: PostgreSQL Connected.
+
+This confirms that the application is connected to the configured persistent Supabase PostgreSQL database.
+
+Step 3: Explore the navigation
+
+The application provides five main sections:
+
+Overview
+
+Import Data
+
+Review Queue
+
+Clean Export
+
+Audit Trail
+
+PHASE 2: IMPORTING PROPERTY DATA
+
+Step 4: Open Import Data
+
+Click Import Data in the sidebar.
+
+The page provides two options:
+
+Upload CSV
+
+Try Synthetic Demo Data
+
+For the challenge demonstration, use the official Track 3 messy-properties.csv dataset.
+
+Step 5: Upload the CSV file
+
+Click Choose a CSV File and select the dataset.
+
+The application reads the uploaded file and displays:
+
+A preview of the first eight records.
+
+Total number of source records.
+
+Available column names.
+
+Step 6: Inspect the uploaded data
+
+Examine the preview to understand the structure and condition of the original property records.
+
+Step 7: Run the quality scan
+
+Click Run Quality Scan and Save Batch.
+
+CLEARPROP automatically performs the following operations:
+
+CSV ingestion: Reads the property records.
+
+Normalization: Standardizes recognized formats, whitespace, casing, city aliases, currencies and date representations.
+
+Validation: Checks required fields, ZIP codes, suspicious prices, square footage and other property attributes.
+
+Duplicate detection: Identifies exact duplicates, possible duplicates and property-ID conflicts.
+
+Classification: Separates records that can be approved automatically from records requiring human review.
+
+Persistence: Saves the imported data, processing results, issues and decisions in the configured database.
+
+After processing, the application displays an import confirmation.
+
+PHASE 3: OVERVIEW DASHBOARD
+
+Step 8: Open Overview
+
+Click Overview in the sidebar.
+
+Select the imported batch from the Import Batch dropdown.
+
+Step 9: Examine the dashboard metrics
+
+The dashboard displays:
+
+Records Scanned: Total number of imported property records.
+
+Approved: Number of records currently approved.
+
+Needs a Decision: Number of records awaiting human review.
+
+Safe Corrections: Number of automatic formatting corrections.
+
+Step 10: Examine data quality information
+
+Explore the dashboard's:
+
+Quality indicators.
+
+Review backlog.
+
+Issue category distribution.
+
+Issue occurrence statistics.
+
+Recent property records.
+
+This gives the user an overview of the quality and reliability of the imported dataset.
+
+PHASE 4: HUMAN REVIEW AND DATA CORRECTION
+
+Step 11: Open Review Queue
+
+Click Review Queue in the sidebar.
+
+Select the imported batch.
+
+The application displays records requiring human decisions.
+
+Step 12: Select a property record
+
+Use the Choose a Record dropdown to select a record awaiting review.
+
+Step 13: Compare original and normalized data
+
+The application displays two panels:
+
+Original Source Row: The property information exactly as imported.
+
+Current Normalized Version: The property information after automated processing.
+
+Compare the original and processed values to understand the changes.
+
+Step 14: Examine validation issues
+
+Review the detected problems, including applicable cases such as:
+
+Missing ZIP codes.
+
+Invalid ZIP codes.
+
+Suspicious property prices.
+
+Missing property details.
+
+Missing required fields.
+
+Duplicate candidates.
+
+Conflicting property identifiers.
+
+Each issue provides information about the affected field and the reason it was flagged.
+
+Step 15: Examine duplicate candidates
+
+For records with duplicate candidates, inspect the comparison table.
+
+Compare the record identifiers, property addresses, locations, ZIP codes, prices and sources.
+
+Determine whether the records are genuine duplicates or merely similar properties.
+
+CLEARPROP does not automatically merge or delete possible duplicates.
+
+Step 16: Correct property information
+
+Where independently verified information is available, edit the appropriate fields:
+
+Address
+
+City
+
+State
+
+ZIP Code
+
+Bedrooms
+
+Bathrooms
+
+Square Footage
+
+Listing Price
+
+Do not invent missing property information.
+
+Step 17: Enter reviewer information
+
+Enter the reviewer's name in the Reviewer field.
+
+Example: Jayaditya Saloi.
+
+Step 18: Add a decision note
+
+Enter an explanation in the Decision Note field.
+
+Example: ZIP code verified against the authoritative source record.
+
+Step 19: Save corrections
+
+Click Save Corrections.
+
+The application reprocesses the updated information, runs validation again and saves the updated record and review information.
+
+Saving corrections does not automatically approve the record.
+
+Step 20: Approve the record
+
+After verifying the corrected information, select the record again.
+
+Enter the reviewer name and decision note.
+
+Click Approve Reviewed Record.
+
+The record receives Approved status and is removed from the pending review queue.
+
+Step 21: Reject an unreliable record
+
+For a record that should not be retained, provide the reviewer name and reason for rejection.
+
+Click Reject Record.
+
+The application marks the record as Rejected and records the decision.
+
+For confirmed duplicate records, retain the appropriate verified record and reject the redundant copy.
+
+PHASE 5: CLEAN DATA EXPORT
+
+Step 22: Open Clean Export
+
+Click Clean Export in the sidebar.
+
+Select the required import batch.
+
+Step 23: Examine export statistics
+
+The application displays:
+
+Approved Records.
+
+Records Still in Review.
+
+Rejected Records.
+
+Step 24: Inspect approved records
+
+Examine the normalized property records eligible for export.
+
+Only approved records should be included in the final export.
+
+Step 25: Download the cleaned dataset
+
+Click Download Approved Records – CSV.
+
+CLEARPROP generates a CSV file containing approved property records.
+
+Records that are still awaiting review or have been rejected are excluded.
+
+PHASE 6: AUDIT TRAIL
+
+Step 26: Open Audit Trail
+
+Click Audit Trail in the sidebar.
+
+Select the imported batch.
+
+Step 27: Examine recorded review actions
+
+The audit history displays information such as:
+
+Date and time.
+
+Action performed.
+
+Reviewer or actor.
+
+Decision reason.
+
+Record identifier.
+
+Step 28: Inspect before-and-after information
+
+Click Inspect Full Before/After State.
+
+Examine the recorded information associated with the review decision, including previous and resulting record states, status and issue information.
+
+This provides transparency into the review process and helps establish accountability.
+
+PHASE 7: VERIFYING DATA PERSISTENCE
+
+Step 29: Refresh the application
+
+Refresh the browser.
+
+Verify that:
+
+The imported batch is still available.
+
+Property records remain accessible.
+
+Approved records retain their status.
+
+Rejected records retain their status.
+
+Pending records remain pending.
+
+Review history remains available.
+
+Step 30: Verify persistence after redeployment
+
+As an additional deployment verification, trigger a new deployment through a harmless GitHub README change.
+
+Open the application again.
+
+Verify that the previously imported records, review decisions and audit history remain available.
+
+This confirms that the application relies on persistent PostgreSQL storage rather than temporary local storage.
+
+FINAL RESULT
+
+CLEARPROP successfully demonstrates an end-to-end property data quality workflow:
+
+Importing messy, multi-source property data.
+
+Automatically normalizing property information.
+
+Validating records and detecting inconsistencies.
+
+Identifying exact and potential duplicate records.
+
+Routing uncertain records for human review.
+
+Correcting and approving verified records.
+
+Rejecting unreliable or redundant records.
+
+Exporting approved property records into a clean CSV file.
+
+Maintaining an auditable history of human review decisions.
+
+Preserving records and decisions through application refreshes and redeployments.
+
+CLEARPROP – Transforming unreliable property data into structured, validated and reviewable information.
